@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oubli moi</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg,#141e30,#243b55);
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap: 20px;
+        color:white;
+    }
+    
+    .app {
+        background:rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(20px);
+        padding: 40px;
+        border-radius: 20px;
+        width: 380px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    button{
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .add{
+        background: #22c55e;
+    }
+
+    .add:hover{
+        background: #16a34a;
+    }
+
+    .reset{
+        background: #ef4444;
+        color: white;
+    }
+
+    .reset:hover{
+        background: #dc2626;
+    }
+
+    .list{
+        max-height: 300px;
+        overflow: auto;
+    }
+
+    .day{
+        background: rgba(255, 255, 255, 0.08);
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        animation:fade 0.3s ease;
+    }
+
+    @keyframes fade{
+        from{opacity:0;transform:translateY(10px)}
+        to{opacity:1;transform:translateY(0)}
+    }
+
+    .empty{
+        text-align: center;
+        opacity: 0.6;
+    }
+
+</style>
+<body>
+
+    <div class="app">
+
+        <h1>Oubli moi</h1>
+        
+        
+        <div class="buttons" id="buttons">
+            <button id="add" class="add"> + Ajouter un jour</button>
+            <button id="reset" class="reset"> Recommencer</button>
+        </div>
+        
+        <div id="list" class="list"></div>
+        
+    </div>
+    <script>
+
+
+//    1. Récupération du stockage
+
+
+let days = JSON.parse(localStorage.getItem("days")) || [];
+
+
+
+//   2. Sélection DOM
+
+
+const list = document.getElementById("list");
+const addBtn = document.getElementById("add");
+const resetBtn = document.getElementById("reset");
+
+
+
+//   3. Fonction affichage
+
+
+function render(){
+
+list.innerHTML = "";
+
+if(days.length === 0){
+list.innerHTML = '<p class="empty">Aucun jour enregistré</p>';
+return;
+}
+
+days.forEach(text => {
+const div = document.createElement("div");
+div.className = "day";
+div.textContent = text;
+list.appendChild(div);
+});
+
+}
+
+
+
+//   4. Ajouter un jour
+
+
+addBtn.onclick = () => {
+
+const today = new Date().toLocaleDateString("fr-FR");
+
+const label = "Jour " + (days.length + 1) + " — " + today;
+
+days.push(label);
+
+localStorage.setItem("days", JSON.stringify(days));
+
+render();
+
+};
+
+
+
+//   5. Reset
+
+
+resetBtn.onclick = () => {
+
+if(confirm("Tout supprimer ?")){
+days = [];
+localStorage.removeItem("days");
+render();
+}
+
+};
+
+
+
+//   6. Initialisation
+
+
+render();
+
+    </script>
+</body>
+</html>
